@@ -5,7 +5,7 @@ under permissive licenses (MIT, Apache-2.0, BSD, ISC, Unicode, Zlib and similar)
 offers a choice (for example `MIT OR Apache-2.0`), gRDP uses it under MIT. The full license text
 of each library is in its repository, linked in the table.
 
-This list is for the Mac build of gRDP 0.2.0 and has 303 entries.
+This list is for the Mac build of gRDP 0.2.1 and has 303 entries.
 
 ## ironrdp-server, with changes by gRDP
 

@@ -14,7 +14,7 @@ open while you log out, sit at the Mac's login window, log in again or
 switch accounts. It lives in the menu bar, and it is one app for the whole
 Mac. A port to Ubuntu is in progress ([Ubuntu](#ubuntu-preview)).
 
-This guide is for gRDP **0.2.0**. gRDP is in early development: expect rough
+This guide is for gRDP **0.2.1**. gRDP is in early development: expect rough
 edges, and read [Limits and known risks](#limits-and-known-risks) before you
 use it on a Mac that matters.
 
@@ -48,16 +48,16 @@ use it on a Mac that matters.
 
 ## Install on the Mac
 
-1. Download `a_grdp-0.2.0.dmg` from the
+1. Download `a_grdp-0.2.1.dmg` from the
    [Releases](https://github.com/ai4coo/gRDP/releases) page of this
    repository.
-2. Double-click it. It opens a disk image named `a_grdp-0.2.0` with
+2. Double-click it. It opens a disk image named `a_grdp-0.2.1` with
    `gRDP.app`, `a_install.sh` and `a_uninstall.sh` in it. You do not need
    to drag anything to Applications: the installer does that.
 3. Open Terminal and run the installer from the disk image:
 
    ```
-   sudo /Volumes/a_grdp-0.2.0/a_install.sh
+   sudo /Volumes/a_grdp-0.2.1/a_install.sh
    ```
 
    It asks for your Mac password (for `sudo`), then for an **RDP user name
@@ -68,13 +68,13 @@ use it on a Mac that matters.
 
    gRDP listens on port **3389**, the standard RDP port. To use another
    port, put it after the command, for example
-   `sudo /Volumes/a_grdp-0.2.0/a_install.sh 3395`. You can also change the
+   `sudo /Volumes/a_grdp-0.2.1/a_install.sh 3395`. You can also change the
    port later in the menu.
 
 4. When the installer says `Installed`, eject the disk image:
 
    ```
-   diskutil eject /Volumes/a_grdp-0.2.0
+   diskutil eject /Volumes/a_grdp-0.2.1
    ```
 
 Install while you are logged in at the Mac, not over SSH from the login
@@ -490,7 +490,7 @@ RDP connection to drop while it reinstalls.
 **Uninstall:** with the disk image open, run:
 
 ```
-sudo /Volumes/a_grdp-0.2.0/a_uninstall.sh
+sudo /Volumes/a_grdp-0.2.1/a_uninstall.sh
 ```
 
 This removes the app, the service, its account, the RDP login, the
@@ -498,7 +498,7 @@ settings and gRDP Microphone, and keeps the logs and the two permissions.
 To remove those too:
 
 ```
-sudo /Volumes/a_grdp-0.2.0/a_uninstall.sh --purge
+sudo /Volumes/a_grdp-0.2.1/a_uninstall.sh --purge
 ```
 
 ## Ubuntu (preview)
