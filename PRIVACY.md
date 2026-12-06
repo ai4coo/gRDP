@@ -29,6 +29,13 @@ anyone else's. Nothing leaves the Mac except over the Remote Desktop connection 
 
 The uninstaller removes all of these.
 
+## On Ubuntu (preview)
+
+The Ubuntu package works the same way on the network: it waits for RDP connections on its port,
+encrypts them with TLS and reaches out to no server. The RDP login is sealed as a systemd
+credential in `/etc/grdp`, the settings and certificate are in `/var/lib/grdp`, and its logs go to
+the system journal. `sudo apt remove grdp` removes them.
+
 ## macOS permissions
 
 gRDP asks for **Screen & System Audio Recording** (to send the screen and sound) and **Device
@@ -38,6 +45,7 @@ sends nothing anywhere.
 
 ## Changes
 
-If a later version changes any of this, this page will say so with that release.
+If a later version changes any of this, this page will say so with that release. This page was
+updated for 0.2.4, the first release with the Ubuntu preview package.
 
 Questions: open an issue on this repository.

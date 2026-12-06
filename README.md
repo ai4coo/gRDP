@@ -14,7 +14,7 @@ open while you log out, sit at the Mac's login window, log in again or
 switch accounts. It lives in the menu bar, and it is one app for the whole
 Mac. A port to Ubuntu is in progress ([Ubuntu](#ubuntu-preview)).
 
-This guide is for gRDP **0.2.1**. gRDP is in early development: expect rough
+This guide is for gRDP **0.2.4**. gRDP is in early development: expect rough
 edges, and read [Limits and known risks](#limits-and-known-risks) before you
 use it on a Mac that matters.
 
@@ -40,7 +40,7 @@ use it on a Mac that matters.
 ## What you need
 
 - A Mac with Apple silicon, and an administrator account on it (the
-  installer runs with `sudo`). gRDP is made for macOS 27.
+  installer asks for its password). gRDP is made for macOS 27.
 - On the PC: Remote Desktop Connection (`mstsc`), which every Windows has.
   Other RDP clients also work.
 - The PC and the Mac on the same network, or both on the same Tailscale
@@ -48,34 +48,29 @@ use it on a Mac that matters.
 
 ## Install on the Mac
 
-1. Download `a_grdp-0.2.1.dmg` from the
+1. Download `a_grdp-0.2.4.pkg` from the
    [Releases](https://github.com/ai4coo/gRDP/releases) page of this
    repository.
-2. Double-click it. It opens a disk image named `a_grdp-0.2.1` with
-   `gRDP.app`, `a_install.sh` and `a_uninstall.sh` in it. You do not need
-   to drag anything to Applications: the installer does that.
-3. Open Terminal and run the installer from the disk image:
+2. Double-click it. The Mac's Installer opens; click **Continue** and
+   **Install**, and give your Mac password when it asks. The package is
+   signed with our Apple Developer ID and notarized by Apple (see
+   [CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md)).
+3. On a first install, three small gRDP windows ask for an **RDP user name
+   and password** (the password twice). Choose a new pair here. This is the
+   login you will type into Remote Desktop Connection; it belongs to gRDP
+   only, it is not a macOS account, and it is kept in the Mac's System
+   keychain. It is one login for the whole Mac, whoever is logged in. If you
+   do not see them, look behind the Installer window. Cancel stops the
+   install with nothing changed (the Installer then says the installation
+   failed).
+4. When the Installer says the installation was successful, you can move the
+   package to the Trash.
 
-   ```
-   sudo /Volumes/a_grdp-0.2.1/a_install.sh
-   ```
-
-   It asks for your Mac password (for `sudo`), then for an **RDP user name
-   and password**. Choose a new pair here. This is the login you will type
-   into Remote Desktop Connection; it belongs to gRDP only, it is not a
-   macOS account, and it is kept in the Mac's System keychain. It is one
-   login for the whole Mac, whoever is logged in.
-
-   gRDP listens on port **3389**, the standard RDP port. To use another
-   port, put it after the command, for example
-   `sudo /Volumes/a_grdp-0.2.1/a_install.sh 3395`. You can also change the
-   port later in the menu.
-
-4. When the installer says `Installed`, eject the disk image:
-
-   ```
-   diskutil eject /Volumes/a_grdp-0.2.1
-   ```
+gRDP listens on port **3389**, the standard RDP port. Change it in the menu
+with **Set Port…**. If the Installer says the installation failed, the
+reason is in `/Library/Logs/grdp/install.log`. If it says port 3389 is
+in use, another program (Ubuntu-style Remote Login, or another RDP server)
+holds it: stop that program and open the package again.
 
 Install while you are logged in at the Mac, not over SSH from the login
 window: otherwise the login window is served only after the next log in
@@ -91,7 +86,8 @@ The installer puts in place:
   connection;
 - a small audio plug-in for **gRDP Microphone** in
   `/Library/Audio/Plug-Ins/HAL` (the Mac's sound stops for a moment while
-  it is added).
+  it is added);
+- the uninstaller, in `/Library/Application Support/grdp/a_uninstall.sh`.
 
 After it is installed, gRDP shows in System Settings, General, Login Items
 & Extensions as running in the background:
@@ -231,7 +227,7 @@ PC is told it was disconnected and does not reconnect by itself.
 **Start at login** decides whether gRDP serves a desktop as soon as an
 account logs in, or only after the gRDP app is opened in that login. It is
 one setting for the whole Mac. While **Login screen access** is on, Start
-at login is always on (ticked and grayed out), because a remote login would
+at login is always on (ticked and gray), because a remote login would
 otherwise end at a frozen picture. With it off, the menu bar icon appears
 for a moment at login and then goes; opening gRDP from Applications keeps
 it for that one login only.
@@ -476,21 +472,21 @@ accounts logged in, you see whichever account is on the Mac's screen.
 | Scroll bars after resizing the Remote Desktop window | Use Smart sizing (see [Connect](#connect-from-a-windows-pc)). |
 
 Logs are in `/Library/Logs/grdp/` (`net.log` for the service, `lw.log`
-for the login window) and `~/Library/Logs/grdp/user.log` (your account).
+for the login window, `install.log` for the installer package) and `~/Library/Logs/grdp/user.log` (your account).
 **Open log** in Preferences opens `user.log` and `net.log` in Console. gRDP never logs which keys you press.
 
 ## Update or uninstall
 
-**Update:** download the new disk image, open it, and run its installer as
-in [Install](#install-on-the-mac). There is no need to uninstall first, and
-the permissions, settings and port are kept. The installer asks for the
-RDP login again; you can type the same one. Do it at the Mac, or expect the
-RDP connection to drop while it reinstalls.
+**Update:** download the new package and open it as in
+[Install](#install-on-the-mac). There is no need to uninstall first, and the
+RDP login, permissions, settings and port are kept: no login windows this
+time. Do it at the Mac, or expect the RDP connection to drop while it
+reinstalls.
 
-**Uninstall:** with the disk image open, run:
+**Uninstall:** in Terminal, run:
 
 ```
-sudo /Volumes/a_grdp-0.2.1/a_uninstall.sh
+sudo "/Library/Application Support/grdp/a_uninstall.sh"
 ```
 
 This removes the app, the service, its account, the RDP login, the
@@ -498,25 +494,70 @@ settings and gRDP Microphone, and keeps the logs and the two permissions.
 To remove those too:
 
 ```
-sudo /Volumes/a_grdp-0.2.1/a_uninstall.sh --purge
+sudo "/Library/Application Support/grdp/a_uninstall.sh" --purge
 ```
 
 ## Ubuntu (preview)
 
 gRDP is being ported to **Ubuntu 26.04 LTS** (GNOME on Wayland), with the
-same keyboard mapping idea. It is not released yet: there is no Ubuntu
-download, installer package or menu. This section says what the port
-already does; a release will come with its own install steps.
+same keyboard mapping idea. Releases include an early test package,
+`grdp_<version>_amd64.deb` (x86_64, Ubuntu 26.04 only). It has no menu yet:
+settings live in `/var/lib/grdp/settings.env`.
+
+To install it, download the `.deb` from the
+[Releases](https://github.com/ai4coo/gRDP/releases) page, then run:
+
+```
+cd ~/Downloads; sudo apt install ./grdp_<version>_amd64.deb
+sudo grdp-setup
+```
+
+`grdp-setup` asks for the **RDP login** (a new user name and password for
+gRDP only, not an Ubuntu account) and starts the service on port 3389. For
+another port, run `sudo A_PORT=3390 grdp-setup` instead. An update with apt
+keeps the login, port and settings. To remove gRDP:
+
+```
+sudo apt remove grdp
+```
+
+**Remote login (the default).** As with Ubuntu's own Remote Login, each
+client that signs in to gRDP gets a login screen of its own, drawn at the
+size of its window. Sign in there with your Ubuntu password and your
+desktop opens as a remote session at that size. Nothing shows on the
+computer's own screen. When you disconnect, your desktop keeps running; the
+next connection shows a new login screen, and signing in there brings you
+back to it. A login screen you leave without signing in is closed. If the
+login manager cannot make a login screen (an Ubuntu older than 26.04, or
+GDM not running), the client is disconnected. If you are already signed
+in at the computer itself, GNOME asks whether to end that session first.
+
+gRDP's own account may ask the login manager (GDM) for these login screens
+and read its list of them, and nothing else (a D-Bus policy file,
+`/etc/dbus-1/system.d/com.geneco.a-grdp.conf`). Ubuntu's own Remote Login
+has the same permission.
+
+gRDP can instead show the computer's own screen, for a desktop that is
+already signed in there (run `sudo A_DESKTOP=physical grdp-setup`). GNOME does not allow sharing
+its physical login and lock screens, so that way needs someone signed in
+and the screen unlocked.
 
 - Ubuntu's own Remote Login (gnome-remote-desktop) also uses port 3389,
-  so gRDP will need it turned off or another port.
-- Works today: the screen of a logged-in account, keyboard and mouse,
-  text and picture copy and paste, and sound.
+  so only one of the two can have that port.
+- Keep awake: by default gRDP keeps the computer from sleeping, so a
+  client can always connect. `A_KEEP_AWAKE=while-connected` or
+  `A_KEEP_AWAKE=off` in the settings file changes that. A polkit rule,
+  `/etc/polkit-1/rules.d/50-grdp.rules`, lets only gRDP's own service
+  block sleep. While the block is held, choosing Suspend in GNOME or
+  pressing the power button asks for an administrator's password; closing
+  a laptop's lid still suspends it.
+- Works today: remote login, the screen of a logged-in account, keyboard
+  and mouse, text and picture copy and paste, and sound.
 - Keys: Ctrl stays Ctrl, the Windows key is Super, Alt is Alt, and
   Ctrl+Alt+End is Ctrl+Alt+Delete. In a terminal, Ctrl works like a Mac's
   Command (Ctrl+C copies, Ctrl+V pastes) and the Windows key is the
   terminal's Ctrl (Windows+C stops a program).
-- Not yet: the login screen, copied files, the microphone, the menu.
+- Not yet: copied files, the microphone, the menu.
 
 ## Limits and known risks
 

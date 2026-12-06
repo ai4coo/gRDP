@@ -13,12 +13,17 @@ build service. Builds published anywhere else are not ours.
 
 | Build | Signature |
 |---|---|
-| Mac (`.dmg`) | `gRDP.app` and the gRDP Microphone plug-in inside it are signed with an Apple Developer ID certificate, with the hardened runtime. |
+| Mac (`.pkg`) | The installer package is signed with an Apple Developer ID Installer certificate, notarized by Apple and stapled. `gRDP.app` and the gRDP Microphone plug-in inside it are signed with an Apple Developer ID Application certificate, with the hardened runtime. |
+| Ubuntu preview (`.deb`) | Not signed. Install it with `sudo apt install ./grdp_<version>_amd64.deb`. |
 
-gRDP has no Windows or Linux build yet. The Ubuntu port (see [Ubuntu](README.md#ubuntu-preview)) will
-be listed here when it is released.
+gRDP has no Windows build. The Ubuntu package is an early test build (see
+[Ubuntu](README.md#ubuntu-preview)).
 
-To see the signature on a Mac after installing:
+To see the package's signature before installing, and the app's after:
+
+```
+pkgutil --check-signature a_grdp-<version>.pkg
+```
 
 ```
 codesign -dv --verbose=2 /Applications/gRDP.app
@@ -30,7 +35,13 @@ Each release has a `SHA256SUMS` file listing the SHA-256 checksum of every build
 with the checksum of the file you downloaded:
 
 ```
-shasum -a 256 a_grdp-<version>.dmg
+shasum -a 256 a_grdp-<version>.pkg
+```
+
+On Ubuntu:
+
+```
+sha256sum grdp_<version>_amd64.deb
 ```
 
 If the checksum does not match the one in `SHA256SUMS`, do not open the file.
@@ -42,6 +53,11 @@ The builds hold gRDP and the open source software listed in
 only what the README lists under [Install on the Mac](README.md#install-on-the-mac): the app, its
 background service and helpers, the RDP login in the System keychain, a private certificate and
 the gRDP Microphone audio plug-in. The uninstaller removes them.
+
+The Ubuntu package puts in place the program in `/usr/lib/grdp`, a limited account `_a_grdp`,
+its system and user services, a private certificate and the RDP login in `/var/lib/grdp` and
+`/etc/grdp`, a D-Bus policy that lets it ask GDM for login screens, and a polkit rule that lets
+it keep the computer awake. `sudo apt remove grdp` removes them.
 
 ## Privacy
 
