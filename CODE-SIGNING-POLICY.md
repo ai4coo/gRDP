@@ -13,16 +13,14 @@ build service. Builds published anywhere else are not ours.
 
 | Build | Signature |
 |---|---|
-| Mac (`.pkg`) | The installer package is signed with an Apple Developer ID Installer certificate, notarized by Apple and stapled. `gRDP.app` and the gRDP Microphone plug-in inside it are signed with an Apple Developer ID Application certificate, with the hardened runtime. |
-| Ubuntu preview (`.deb`) | Not signed. Install it with `sudo apt install ./grdp_<version>_amd64.deb`. |
-
-gRDP has no Windows build. The Ubuntu package is an early test build (see
-[Ubuntu](README.md#ubuntu-preview)).
+| Mac (`.pkg`, also inside the `.dmg`) | The disk image is signed with an Apple Developer ID Application certificate, notarized and stapled. The installer package is signed with an Apple Developer ID Installer certificate, notarized by Apple and stapled. `gRDP.app` and the gRDP Microphone plug-in inside it are signed with an Apple Developer ID Application certificate, with the hardened runtime. |
+| Ubuntu (`.deb`, preview) | Not signed. Check it against `SHA256SUMS` (below) before installing. |
+| Windows (`.msi`, preview, not released yet) | Not signed yet: an unsigned preview. Windows SmartScreen says it is from an unknown publisher. Check it against `SHA256SUMS` (below) before installing. |
 
 To see the package's signature before installing, and the app's after:
 
 ```
-pkgutil --check-signature a_grdp-<version>.pkg
+pkgutil --check-signature gRDP-<version>.pkg
 ```
 
 ```
@@ -35,13 +33,19 @@ Each release has a `SHA256SUMS` file listing the SHA-256 checksum of every build
 with the checksum of the file you downloaded:
 
 ```
-shasum -a 256 a_grdp-<version>.pkg
+shasum -a 256 gRDP-<version>.pkg
 ```
 
 On Ubuntu:
 
 ```
 sha256sum grdp_<version>_amd64.deb
+```
+
+On Windows, in PowerShell:
+
+```
+Get-FileHash gRDP-<version>-win-x64.msi -Algorithm SHA256
 ```
 
 If the checksum does not match the one in `SHA256SUMS`, do not open the file.
@@ -54,10 +58,13 @@ only what the README lists under [Install on the Mac](README.md#install-on-the-m
 background service and helpers, the RDP login in the System keychain, a private certificate and
 the gRDP Microphone audio plug-in. The uninstaller removes them.
 
-The Ubuntu package puts in place the program in `/usr/lib/grdp`, a limited account `_a_grdp`,
-its system and user services, a private certificate and the RDP login in `/var/lib/grdp` and
-`/etc/grdp`, a D-Bus policy that lets it ask GDM for login screens, and a polkit rule that lets
-it keep the computer awake. `sudo apt remove grdp` removes them.
+The Ubuntu package puts in place what the README lists under
+[Ubuntu (preview)](README.md#ubuntu-preview): the program, its service and its settings folder.
+The Windows installer puts in place what the README lists under
+[Windows (preview)](README.md#windows-preview): the program and its two scripts in
+`C:\Program Files\gRDP`, the gRDP and gRDP Launcher services, a firewall rule for the gRDP service
+and a private certificate; it also holds a small helper from the WiX Toolset that runs those
+scripts during setup. Removing gRDP takes them away again.
 
 ## Privacy
 

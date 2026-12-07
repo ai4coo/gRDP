@@ -12,9 +12,10 @@ copy and paste text, pictures and files both ways.
 Unlike most remote desktop tools for the Mac, gRDP keeps the connection
 open while you log out, sit at the Mac's login window, log in again or
 switch accounts. It lives in the menu bar, and it is one app for the whole
-Mac. A port to Ubuntu is in progress ([Ubuntu](#ubuntu-preview)).
+Mac. Ports to Ubuntu ([Ubuntu](#ubuntu-preview)) and Windows
+([Windows](#windows-preview)) are in progress.
 
-This guide is for gRDP **0.2.4**. gRDP is in early development: expect rough
+This guide is for gRDP **0.3.1**. gRDP is in early development: expect rough
 edges, and read [Limits and known risks](#limits-and-known-risks) before you
 use it on a Mac that matters.
 
@@ -34,8 +35,9 @@ use it on a Mac that matters.
 12. [Troubleshooting](#troubleshooting)
 13. [Update or uninstall](#update-or-uninstall)
 14. [Ubuntu (preview)](#ubuntu-preview)
-15. [Limits and known risks](#limits-and-known-risks)
-16. [Credits and license](#credits-and-license)
+15. [Windows (preview)](#windows-preview)
+16. [Limits and known risks](#limits-and-known-risks)
+17. [Credits and license](#credits-and-license)
 
 ## What you need
 
@@ -48,18 +50,29 @@ use it on a Mac that matters.
 
 ## Install on the Mac
 
-1. Download `a_grdp-0.2.4.pkg` from the
+1. Download `gRDP-0.3.1.pkg` from the
    [Releases](https://github.com/ai4coo/gRDP/releases) page of this
-   repository.
-2. Double-click it. The Mac's Installer opens; click **Continue** and
-   **Install**, and give your Mac password when it asks. The package is
+   repository. (`gRDP-0.3.1.dmg` holds the same installer in a disk
+   image: open it and double-click the `.pkg` inside.)
+2. Double-click it. The Mac's Installer opens with a page listing the
+   setup steps (the RDP login, then the two permissions below); read it
+   and click **Continue**, then **Install**, and give your Mac password
+   when it asks. The last page lists the steps that are left. The package is
    signed with our Apple Developer ID and notarized by Apple (see
    [CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md)).
 3. On a first install, three small gRDP windows ask for an **RDP user name
-   and password** (the password twice). Choose a new pair here. This is the
-   login you will type into Remote Desktop Connection; it belongs to gRDP
-   only, it is not a macOS account, and it is kept in the Mac's System
-   keychain. It is one login for the whole Mac, whoever is logged in. If you
+   and password** (the password twice). Make up a new pair here; it belongs
+   to gRDP only, it is not a macOS account (nothing to create in Users &
+   Groups), and it is kept in the Mac's System keychain. It is one login
+   for the whole Mac, whoever is logged in. An update keeps the login
+   you chose before and does not ask again; to change it, choose
+   **Preferences ▸ Set RDP login…** in the gRDP menu.
+
+   How it is used: Remote Desktop Connection on the PC asks for a user name
+   and password. Type this gRDP pair there. It lets the PC in and shows it
+   the Mac's screen. If nobody is signed in to the Mac, or it is locked,
+   that is the Mac's own login window: sign in there with your normal Mac
+   account and password, as you would at the Mac. If you
    do not see them, look behind the Installer window. Cancel stops the
    install with nothing changed (the Installer then says the installation
    failed).
@@ -104,19 +117,17 @@ will be used over RDP. Both are in System Settings, Privacy & Security:
 | **Screen & System Audio Recording** | Sending the screen and the sound | You sign in and see a black or frozen picture, and hear nothing |
 | **Device Control and Data Access** | The PC's keyboard and mouse working on the Mac | You see the desktop but cannot type or click |
 
-Turn gRDP on in both lists. If gRDP is not in a list, click **+**, open
-Applications and choose **gRDP**. While a permission is missing, the first
-line of the gRDP menu says so (for example "Needs Screen Recording"); click
-that line to open the right page of System Settings.
+Right after the install (and the first time gRDP starts in another Mac
+account), macOS asks for both. gRDP is then already in both lists, turned
+off: turn its switch on in each. You can click **Open System Settings** in
+macOS's question, or the first line of the gRDP menu, which says what is
+missing (for example "Needs Screen Recording") and opens the right page.
+Only if gRDP is not in a list, click **+**, open Applications and choose
+**gRDP**.
 
 macOS gives a new permission only to programs started after it was given,
-so restart gRDP's part in your account once after turning both on:
-
-```
-launchctl kickstart -k gui/$(id -u)/com.geneco.a-grdp.user
-```
-
-Then connect again. The login window needs no permission of its own: its
+so after turning both on, choose **Restart** in the gRDP menu. The first
+line then says "Running, no clients". Then connect again. The login window needs no permission of its own: its
 keyboard and mouse go through gRDP's own virtual keyboard and mouse, which
 are part of the signed app.
 
@@ -176,9 +187,10 @@ Mac keyboard. The setting counts at once, also at the login window.
 
 ## The menu bar
 
-gRDP's icon sits in the menu bar: ![gRDP menu bar icon](assets/icon/menubar-orange-18.png)
-(a black G, an arrow and a screen on orange). It is dimmed whenever gRDP is not serving,
-for example while a permission is missing.
+gRDP's icon sits in the menu bar: a black G on a rounded square. It is green
+![gRDP menu bar icon, green](assets/icon/menubar-g-green-18.png) while gRDP is
+running, and gray ![gRDP menu bar icon, gray](assets/icon/menubar-g-grey-18.png)
+whenever it is not serving, for example while a permission is missing.
 
 Click it for the menu:
 
@@ -415,9 +427,13 @@ heard on the Mac as an input device called **gRDP Microphone**.
 1. In Remote Desktop Connection: Show Options, Local Resources, Remote
    audio, Settings, **Record from this computer**.
 2. On the Mac: gRDP menu, Preferences, tick **Client microphone**.
-3. Connect, then pick **gRDP Microphone** as the input in your app, or in
-   System Settings, Sound, Input. It is listed only while a client's
-   microphone is passed on.
+3. Connect. While the PC's microphone is passed on, gRDP Microphone is
+   listed and becomes the Mac's default input, so apps that use the
+   system microphone hear the PC. The input you had before comes back when
+   you disconnect or turn the item off (unless you picked another input
+   meanwhile), and also after gRDP quits, is updated or stops unexpectedly. An app that has its own microphone
+   setting (Zoom, Teams and the like) may need **gRDP Microphone** picked
+   there, after you connect.
 
 Only the account on the Mac's screen hears it, and there is none at the
 login window. If the network stalls, late sound is dropped rather than
@@ -500,22 +516,23 @@ sudo "/Library/Application Support/grdp/a_uninstall.sh" --purge
 ## Ubuntu (preview)
 
 gRDP is being ported to **Ubuntu 26.04 LTS** (GNOME on Wayland), with the
-same keyboard mapping idea. Releases include an early test package,
-`grdp_<version>_amd64.deb` (x86_64, Ubuntu 26.04 only). It has no menu yet:
-settings live in `/var/lib/grdp/settings.env`.
-
-To install it, download the `.deb` from the
-[Releases](https://github.com/ai4coo/gRDP/releases) page, then run:
+same keyboard mapping idea. It is a preview: download
+`grdp_<version>_amd64.deb` from the release page and install it, then
+choose the RDP login and start gRDP:
 
 ```
-cd ~/Downloads; sudo apt install ./grdp_<version>_amd64.deb
+sudo apt install ./grdp_<version>_amd64.deb
+```
+
+```
 sudo grdp-setup
 ```
 
-`grdp-setup` asks for the **RDP login** (a new user name and password for
-gRDP only, not an Ubuntu account) and starts the service on port 3389. For
-another port, run `sudo A_PORT=3390 grdp-setup` instead. An update with apt
-keeps the login, port and settings. To remove gRDP:
+`grdp-setup` asks for the RDP user name and password (what you type into
+Remote Desktop Connection). Later versions install over it and keep your
+login and port. There is no menu yet: settings live in
+`/var/lib/grdp/settings.env`. To remove gRDP, with its settings and
+RDP login:
 
 ```
 sudo apt remove grdp
@@ -538,12 +555,13 @@ and read its list of them, and nothing else (a D-Bus policy file,
 has the same permission.
 
 gRDP can instead show the computer's own screen, for a desktop that is
-already signed in there (run `sudo A_DESKTOP=physical grdp-setup`). GNOME does not allow sharing
-its physical login and lock screens, so that way needs someone signed in
-and the screen unlocked.
+already signed in there (`sudo A_DESKTOP=physical grdp-setup`). GNOME
+does not allow sharing its physical login and lock screens, so that way
+needs someone signed in and the screen unlocked.
 
 - Ubuntu's own Remote Login (gnome-remote-desktop) also uses port 3389,
-  so only one of the two can have that port.
+  so only one of the two can have that port. To keep Ubuntu's, give gRDP
+  another port: `sudo A_PORT=3390 grdp-setup`.
 - Keep awake: by default gRDP keeps the computer from sleeping, so a
   client can always connect. `A_KEEP_AWAKE=while-connected` or
   `A_KEEP_AWAKE=off` in the settings file changes that. A polkit rule,
@@ -558,6 +576,55 @@ and the screen unlocked.
   Command (Ctrl+C copies, Ctrl+V pastes) and the Windows key is the
   terminal's Ctrl (Windows+C stops a program).
 - Not yet: copied files, the microphone, the menu.
+
+## Windows (preview)
+
+gRDP is being ported to **Windows 11** (Home and Pro, 64-bit). It is not
+released yet: the installer below is being tested, and there is no
+Windows download on the Releases page yet. It works like the Mac
+version: one RDP login for the whole PC, and the connection stays open
+through the Windows sign-in screen, the lock screen, Ctrl+Alt+Delete and
+the administrator (UAC) prompts.
+
+**Install.** Run `gRDP-<version>-win-x64.msi` and allow the administrator
+prompt. The installer is not signed yet (see
+[CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md)), so Windows SmartScreen
+first says it is from an unknown publisher: choose **More info**, then
+**Run anyway**. Setup asks nothing; it installs gRDP in
+`C:\Program Files\gRDP`, adds two background services (**gRDP** and
+**gRDP Launcher**) and a firewall rule for gRDP only, and starts them.
+
+**Choose the RDP login.** A **G** appears in the notification
+area (next to the clock; it may be under the **^** arrow). Until you set
+the login it is gray and its first line says **Needs an RDP login**, and
+nobody can sign in. Click it, choose **Set RDP login…**, and type the user
+name and password that you will type into Remote Desktop Connection. No
+administrator password is asked: only the account signed in at the PC's
+own screen can change gRDP's settings.
+
+**Port.** gRDP uses port 3389. If Windows' own Remote Desktop is on (it
+uses 3389 too), the installer gives gRDP port 3390 instead. To change the
+port later, click the icon and choose **Set Port**.
+
+**The menu** is the same as the Mac's, with "PC" for "Mac". Not on
+Windows: PC swap, the microphone, muting the PC's speakers, Start at login
+(gRDP always starts with Windows) and Quit (gRDP is a service; use
+Restart).
+
+- Works in this preview: the screen, keyboard and mouse at the sign-in
+  and lock screens and in your account, text and picture copy and paste,
+  and the PC's sound.
+- Keys pass through as they are (Ctrl is Ctrl), and Ctrl+Alt+End opens
+  the Ctrl+Alt+Delete screen.
+- Not yet: copied files, the microphone, H.264 video.
+- Logs: `C:\ProgramData\gRDP\logs` and `logs-system`, and each
+  account's `%LOCALAPPDATA%\gRDP\user.log`. **Open log** in the menu
+  opens your account's log.
+
+**Remove** gRDP in Settings > Apps > Installed apps > gRDP > Uninstall.
+That removes the services, the firewall rule, the RDP login, the
+settings and the logs. Installing a newer version over an older one keeps
+the login and settings.
 
 ## Limits and known risks
 

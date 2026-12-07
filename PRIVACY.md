@@ -29,6 +29,26 @@ anyone else's. Nothing leaves the Mac except over the Remote Desktop connection 
 
 The uninstaller removes all of these.
 
+## On Windows (preview)
+
+The same holds on Windows, with these places:
+
+- **The RDP login** in `C:\ProgramData\gRDP\login.dpapi`, encrypted with Windows' own data
+  protection (DPAPI) for this PC; the folder is readable only by Windows itself (SYSTEM),
+  administrators and gRDP's service.
+- **Settings and the connection certificate** in `C:\ProgramData\gRDP`. The certificate
+  is made at install, by Windows itself (or by the OpenSSL that comes with Git for Windows if
+  Windows cannot); it is not kept in any Windows certificate store.
+- **Logs** in `C:\ProgramData\gRDP\logs` and `logs-system`, and in each account's
+  `%LOCALAPPDATA%\gRDP\user.log`, with the same rules as on the Mac.
+- **Ctrl+Alt+Delete:** so Ctrl+Alt+End can open that screen, the installer sets Windows'
+  "software Ctrl+Alt+Delete" policy (`SoftwareSASGeneration`) to let services send it, unless an
+  administrator turned it off. Uninstalling puts the earlier value back.
+- **Clipboard history:** what the connected PC copies is placed on the Windows clipboard like any
+  copy, so if Windows' clipboard history or its sync across devices is on, it can appear there.
+
+Uninstalling removes all of these.
+
 ## On Ubuntu (preview)
 
 The Ubuntu package works the same way on the network: it waits for RDP connections on its port,
@@ -45,7 +65,6 @@ sends nothing anywhere.
 
 ## Changes
 
-If a later version changes any of this, this page will say so with that release. This page was
-updated for 0.2.4, the first release with the Ubuntu preview package.
+If a later version changes any of this, this page will say so with that release.
 
 Questions: open an issue on this repository.
