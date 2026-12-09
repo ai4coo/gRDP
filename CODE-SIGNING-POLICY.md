@@ -13,13 +13,14 @@ build service. Builds published anywhere else are not ours.
 
 | Build | Signature |
 |---|---|
-| Mac (`.pkg`, also inside the `.dmg`) | The disk image is signed with an Apple Developer ID Application certificate, notarized and stapled. The installer package is signed with an Apple Developer ID Installer certificate, notarized by Apple and stapled. `gRDP.app` and the gRDP Microphone plug-in inside it are signed with an Apple Developer ID Application certificate, with the hardened runtime. |
+| Mac (`.dmg` with the `.pkg` on it) | The disk image is signed with an Apple Developer ID Application certificate, notarized by Apple and stapled. The installer package on it is signed with an Apple Developer ID Installer certificate, notarized by Apple and stapled. `gRDP.app` and the gRDP Microphone plug-in inside it are signed with an Apple Developer ID Application certificate, with the hardened runtime. |
 | Ubuntu (`.deb`, preview) | Not signed. Check it against `SHA256SUMS` (below) before installing. |
-| Windows (`.msi`, preview, not released yet) | Not signed yet: an unsigned preview. Windows SmartScreen says it is from an unknown publisher. Check it against `SHA256SUMS` (below) before installing. |
+| Windows (`.zip` holding the `.msi`, beta) | Not signed yet: an unsigned beta. Windows SmartScreen says it is from an unknown publisher. Check it against `SHA256SUMS` (below) before installing. |
 
 To see the package's signature before installing, and the app's after:
 
 ```
+spctl --assess --type open --context context:primary-signature -vv gRDP-<version>.dmg
 pkgutil --check-signature gRDP-<version>.pkg
 ```
 
@@ -33,7 +34,7 @@ Each release has a `SHA256SUMS` file listing the SHA-256 checksum of every build
 with the checksum of the file you downloaded:
 
 ```
-shasum -a 256 gRDP-<version>.pkg
+shasum -a 256 gRDP-<version>.dmg
 ```
 
 On Ubuntu:

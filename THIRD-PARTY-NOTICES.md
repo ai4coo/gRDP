@@ -21,6 +21,13 @@ gRDP carries a copy of `ironrdp-server` 0.13.0 by Devolutions
 3. A counter of graphics batches written, and a wake-up after each one and when the client hides
    or shows its window, so H.264 frames never pile up on a slow link.
 
+## ironrdp-acceptor, with a change by gRDP
+
+gRDP carries a copy of `ironrdp-acceptor` 0.10.0 by Devolutions (same project and
+licenses) with one change, in `src/credssp.rs`: the user name a client signs in with is compared
+with the RDP login's without regard to upper and lower case, as Windows compares user names, and a
+refused name's length is given in gRDP's log.
+
 ## The Windows installer
 
 The Windows installer (`.msi`) is built with the [WiX Toolset](https://github.com/wixtoolset/wix)
@@ -162,7 +169,7 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | indexmap | 2.14.2 | Apache-2.0 OR MIT | https://github.com/indexmap-rs/indexmap | Mac, Ubuntu, Windows |
 | inout | 0.2.6 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils | Mac, Ubuntu, Windows |
 | ipnet | 2.12.3 | MIT OR Apache-2.0 | https://github.com/krisprice/ipnet | Mac, Ubuntu, Windows |
-| ironrdp-acceptor | 0.10.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
+| ironrdp-acceptor (copy with a change by gRDP, see above) | 0.10.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
 | ironrdp-ainput | 0.8.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
 | ironrdp-async | 0.10.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
 | ironrdp-cliprdr | 0.7.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |

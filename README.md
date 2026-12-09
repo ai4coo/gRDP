@@ -12,32 +12,33 @@ copy and paste text, pictures and files both ways.
 Unlike most remote desktop tools for the Mac, gRDP keeps the connection
 open while you log out, sit at the Mac's login window, log in again or
 switch accounts. It lives in the menu bar, and it is one app for the whole
-Mac. Ports to Ubuntu ([Ubuntu](#ubuntu-preview)) and Windows
-([Windows](#windows-preview)) are in progress.
+Mac. gRDP also runs on Ubuntu ([Ubuntu](#ubuntu-preview)) and Windows
+([Windows](#windows-preview)), as previews; see [Downloads](#downloads).
 
-This guide is for gRDP **0.3.1**. gRDP is in early development: expect rough
+This guide is for gRDP **0.3.2**. gRDP is in early development: expect rough
 edges, and read [Limits and known risks](#limits-and-known-risks) before you
 use it on a Mac that matters.
 
 ## Contents
 
 1. [What you need](#what-you-need)
-2. [Install on the Mac](#install-on-the-mac)
-3. [Give gRDP its two permissions](#give-grdp-its-two-permissions)
-4. [Connect from a Windows PC](#connect-from-a-windows-pc)
-5. [The keyboard](#the-keyboard)
-6. [The menu bar](#the-menu-bar)
-7. [Preferences](#preferences)
-8. [Copy and paste](#copy-and-paste)
-9. [Sound and microphone](#sound-and-microphone)
-10. [One person at a time](#one-person-at-a-time)
-11. [Logging in and out over RDP](#logging-in-and-out-over-rdp)
-12. [Troubleshooting](#troubleshooting)
-13. [Update or uninstall](#update-or-uninstall)
-14. [Ubuntu (preview)](#ubuntu-preview)
-15. [Windows (preview)](#windows-preview)
-16. [Limits and known risks](#limits-and-known-risks)
-17. [Credits and license](#credits-and-license)
+2. [Downloads](#downloads)
+3. [Install on the Mac](#install-on-the-mac)
+4. [Give gRDP its two permissions](#give-grdp-its-two-permissions)
+5. [Connect from a Windows PC](#connect-from-a-windows-pc)
+6. [The keyboard](#the-keyboard)
+7. [The menu bar](#the-menu-bar)
+8. [Preferences](#preferences)
+9. [Copy and paste](#copy-and-paste)
+10. [Sound and microphone](#sound-and-microphone)
+11. [One person at a time](#one-person-at-a-time)
+12. [Logging in and out over RDP](#logging-in-and-out-over-rdp)
+13. [Troubleshooting](#troubleshooting)
+14. [Update or uninstall](#update-or-uninstall)
+15. [Ubuntu (preview)](#ubuntu-preview)
+16. [Windows (preview)](#windows-preview)
+17. [Limits and known risks](#limits-and-known-risks)
+18. [Credits and license](#credits-and-license)
 
 ## What you need
 
@@ -48,13 +49,27 @@ use it on a Mac that matters.
 - The PC and the Mac on the same network, or both on the same Tailscale
   network.
 
+## Downloads
+
+Each release on the [Releases](https://github.com/ai4coo/gRDP/releases)
+page has one file per system, and `SHA256SUMS` to check them (see
+[CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md)):
+
+| System | File | What it is |
+|---|---|---|
+| **Mac** (Apple silicon, macOS 27) | `gRDP-<version>.dmg` | A disk image holding the installer `gRDP-<version>.pkg`. Both are signed with our Apple Developer ID and notarized by Apple, so macOS opens them without a warning. See [Install on the Mac](#install-on-the-mac). |
+| **Windows** (Windows 11, 64-bit) | `gRDP-<version>-win-x64.zip` | A **beta**: a zip holding the installer `gRDP-<version>-win-x64.msi`, in releases marked Pre-release. The installer is **not signed** yet, so Windows warns about it, and Smart App Control may block it. No copied files or microphone yet. See [Windows (preview)](#windows-preview). |
+| **Ubuntu** (26.04 LTS, 64-bit) | `grdp_<version>_amd64.deb` | A preview package, not signed (check it with `SHA256SUMS`). Install it with `apt`, then run `sudo grdp-setup`. No menu, copied files or microphone yet. See [Ubuntu (preview)](#ubuntu-preview). |
+
+The PC you connect **from** needs nothing from us: Remote Desktop
+Connection (`mstsc`) comes with Windows, and other RDP clients work too.
+
 ## Install on the Mac
 
-1. Download `gRDP-0.3.1.pkg` from the
+1. Download `gRDP-0.3.2.dmg` from the
    [Releases](https://github.com/ai4coo/gRDP/releases) page of this
-   repository. (`gRDP-0.3.1.dmg` holds the same installer in a disk
-   image: open it and double-click the `.pkg` inside.)
-2. Double-click it. The Mac's Installer opens with a page listing the
+   repository and open it. It holds the installer, `gRDP-0.3.2.pkg`.
+2. Double-click `gRDP-0.3.2.pkg`. The Mac's Installer opens with a page listing the
    setup steps (the RDP login, then the two permissions below); read it
    and click **Continue**, then **Install**, and give your Mac password
    when it asks. The last page lists the steps that are left. The package is
@@ -155,10 +170,10 @@ Useful Remote Desktop Connection settings (under **Show Options**):
 - **Local Resources, Remote audio, Settings**: "Play on this computer" for
   the Mac's sound; "Record from this computer" if you want the
   [microphone](#microphone).
-- **Smart sizing**: if you resize the Remote Desktop window by dragging it,
-  Windows shows scroll bars. To have the picture scale with the window
-  instead, right-click the Remote Desktop window's title bar and choose
-  **Smart sizing**. To keep it on, save your connection as an `.rdp` file
+- **Smart sizing**: Remote Desktop Connection does not tell gRDP when you
+  drag its window to a new size, so Windows shows scroll bars. To have the
+  picture scale with the window instead, right-click the Remote Desktop
+  window's title bar and choose **Smart sizing**. To keep it on, save your connection as an `.rdp` file
   and add the line `smart sizing:i:1` to it in Notepad.
 
 To end the session, close the Remote Desktop window. The Mac stays as it
@@ -301,10 +316,19 @@ gets bitmaps, and so does every client if the Mac's encoder fails.
 
 How the Mac's screen meets the Remote Desktop window:
 
-- **Scale window** (default): the picture keeps the size the client asked
-  for, and the Mac's screen is scaled into it. The Mac's shape is kept, so
-  when the shapes differ there are gray bars around it. A click on the gray
-  does nothing.
+- **Scale window** (default): the whole screen is shrunk (or grown) to fit
+  the Remote Desktop window, like Chrome Remote Desktop's "scale to fit",
+  with no scroll bars. The picture keeps the size the client asked for, and
+  the host's screen is scaled into it. Its shape is kept, so when the
+  shapes differ there are gray bars around it. A click on the gray does
+  nothing. When you resize the window, the picture follows it at once, if
+  your client tells gRDP the new size: the Windows App (Remote Desktop
+  client) on Windows and Mac, FreeRDP with `/dynamic-resolution` and
+  Remmina do. Windows' own Remote Desktop Connection (mstsc) did not tell
+  gRDP when its window was dragged in our tests; turn on its **Smart
+  sizing** (see
+  [Connect](#connect-from-a-windows-pc)) and it scales the picture itself.
+  Scale window works the same on a Windows PC or Ubuntu running gRDP.
 - **Fit Host**: the picture follows the Mac's own size, one Mac pixel to
   one PC pixel.
 - **Fit Client**: while a client is connected, the Mac's real screen
@@ -569,6 +593,9 @@ needs someone signed in and the screen unlocked.
   block sleep. While the block is held, choosing Suspend in GNOME or
   pressing the power button asks for an administrator's password; closing
   a laptop's lid still suspends it.
+- Display size: `A_SIZING=` in the settings file takes `scale` (Scale
+  window, the default), `mac` (Fit Host), `client` (Fit Client) or
+  `1080p`, as described under [Display size](#display-size).
 - Works today: remote login, the screen of a logged-in account, keyboard
   and mouse, text and picture copy and paste, and sound.
 - Keys: Ctrl stays Ctrl, the Windows key is Super, Alt is Alt, and
@@ -579,20 +606,28 @@ needs someone signed in and the screen unlocked.
 
 ## Windows (preview)
 
-gRDP is being ported to **Windows 11** (Home and Pro, 64-bit). It is not
-released yet: the installer below is being tested, and there is no
-Windows download on the Releases page yet. It works like the Mac
+gRDP runs on **Windows 11** (Home and Pro, 64-bit) as a **beta**: its
+installer is in the releases marked Pre-release. It works like the Mac
 version: one RDP login for the whole PC, and the connection stays open
 through the Windows sign-in screen, the lock screen, Ctrl+Alt+Delete and
 the administrator (UAC) prompts.
 
-**Install.** Run `gRDP-<version>-win-x64.msi` and allow the administrator
+**Install.** Unzip `gRDP-<version>-win-x64.zip`, run the `gRDP-<version>-win-x64.msi`
+inside and allow the administrator
 prompt. The installer is not signed yet (see
-[CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md)), so Windows SmartScreen
-first says it is from an unknown publisher: choose **More info**, then
-**Run anyway**. Setup asks nothing; it installs gRDP in
-`C:\Program Files\gRDP`, adds two background services (**gRDP** and
-**gRDP Launcher**) and a firewall rule for gRDP only, and starts them.
+[CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md)), so check it against
+`SHA256SUMS` first. Windows SmartScreen then says it is from an unknown
+publisher: choose **More info**, then **Run anyway**.
+
+If **Smart App Control** is on (Windows Security > App & browser control),
+Windows blocks the unsigned installer outright, with no Run anyway. The
+only way past it is to turn Smart App Control off, and on many PCs it
+cannot be turned on again without resetting Windows; decide that for
+yourself, or wait for a signed release.
+
+Setup asks nothing: it installs gRDP in `C:\Program Files\gRDP`, adds
+two background services (**gRDP** and **gRDP Launcher**) and a firewall
+rule for gRDP only, and starts them.
 
 **Choose the RDP login.** A **G** appears in the notification
 area (next to the clock; it may be under the **^** arrow). Until you set
@@ -606,10 +641,16 @@ own screen can change gRDP's settings.
 uses 3389 too), the installer gives gRDP port 3390 instead. To change the
 port later, click the icon and choose **Set Port**.
 
-**The menu** is the same as the Mac's, with "PC" for "Mac". Not on
-Windows: PC swap, the microphone, muting the PC's speakers, Start at login
-(gRDP always starts with Windows) and Quit (gRDP is a service; use
-Restart).
+**The menu** is the same as the Mac's, with "PC" for "Mac". The G is
+green while gRDP is running and gray when it needs something. Not on
+Windows: PC swap, the microphone and muting the PC's speakers. **Quit**
+closes the icon until you next sign in (gRDP's service keeps running, but
+your desktop is not shown while the icon is closed); open it again from
+**gRDP** in the Start menu. With **Start at login** off, the icon does not
+open by itself when you sign in. All four [Display size](#display-size)
+choices work on the PC: Fit Client and 1080p change the PC's screen
+resolution only while a client is connected, and put your own back when
+it leaves.
 
 - Works in this preview: the screen, keyboard and mouse at the sign-in
   and lock screens and in your account, text and picture copy and paste,
