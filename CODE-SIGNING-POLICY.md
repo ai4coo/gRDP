@@ -46,7 +46,7 @@ sha256sum grdp_<version>_amd64.deb
 On Windows, in PowerShell:
 
 ```
-Get-FileHash gRDP-<version>-win-x64.msi -Algorithm SHA256
+Get-FileHash gRDP-<version>-win-x64.zip -Algorithm SHA256
 ```
 
 If the checksum does not match the one in `SHA256SUMS`, do not open the file.

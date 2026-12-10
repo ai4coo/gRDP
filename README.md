@@ -15,7 +15,7 @@ switch accounts. It lives in the menu bar, and it is one app for the whole
 Mac. gRDP also runs on Ubuntu ([Ubuntu](#ubuntu-preview)) and Windows
 ([Windows](#windows-preview)), as previews; see [Downloads](#downloads).
 
-This guide is for gRDP **0.3.2**. gRDP is in early development: expect rough
+This guide is for gRDP **0.3.4**. gRDP is in early development: expect rough
 edges, and read [Limits and known risks](#limits-and-known-risks) before you
 use it on a Mac that matters.
 
@@ -58,7 +58,7 @@ page has one file per system, and `SHA256SUMS` to check them (see
 | System | File | What it is |
 |---|---|---|
 | **Mac** (Apple silicon, macOS 27) | `gRDP-<version>.dmg` | A disk image holding the installer `gRDP-<version>.pkg`. Both are signed with our Apple Developer ID and notarized by Apple, so macOS opens them without a warning. See [Install on the Mac](#install-on-the-mac). |
-| **Windows** (Windows 11, 64-bit) | `gRDP-<version>-win-x64.zip` | A **beta**: a zip holding the installer `gRDP-<version>-win-x64.msi`, in releases marked Pre-release. The installer is **not signed** yet, so Windows warns about it, and Smart App Control may block it. No copied files or microphone yet. See [Windows (preview)](#windows-preview). |
+| **Windows** (Windows 11, 64-bit) | `gRDP-<version>-win-x64.zip` | A zip holding the installer `gRDP-<version>-win-x64.msi`; a **beta**, in releases marked Pre-release. The installer is **not signed** yet, so Windows warns about it, and Smart App Control may block it. No copied files or microphone yet. See [Windows (preview)](#windows-preview). |
 | **Ubuntu** (26.04 LTS, 64-bit) | `grdp_<version>_amd64.deb` | A preview package, not signed (check it with `SHA256SUMS`). Install it with `apt`, then run `sudo grdp-setup`. No menu, copied files or microphone yet. See [Ubuntu (preview)](#ubuntu-preview). |
 
 The PC you connect **from** needs nothing from us: Remote Desktop
@@ -66,10 +66,10 @@ Connection (`mstsc`) comes with Windows, and other RDP clients work too.
 
 ## Install on the Mac
 
-1. Download `gRDP-0.3.2.dmg` from the
+1. Download `gRDP-0.3.4.dmg` from the
    [Releases](https://github.com/ai4coo/gRDP/releases) page of this
-   repository and open it. It holds the installer, `gRDP-0.3.2.pkg`.
-2. Double-click `gRDP-0.3.2.pkg`. The Mac's Installer opens with a page listing the
+   repository and open it. It holds the installer, `gRDP-0.3.4.pkg`.
+2. Double-click `gRDP-0.3.4.pkg`. The Mac's Installer opens with a page listing the
    setup steps (the RDP login, then the two permissions below); read it
    and click **Continue**, then **Install**, and give your Mac password
    when it asks. The last page lists the steps that are left. The package is
@@ -166,15 +166,17 @@ are part of the signed app.
 Useful Remote Desktop Connection settings (under **Show Options**):
 
 - **Display**: the size you pick here is the size of the picture. With the
-  default Display size setting the Mac's screen is scaled into it.
+  default Display size setting (Scale to fit) the Mac's screen is scaled
+  into it.
 - **Local Resources, Remote audio, Settings**: "Play on this computer" for
   the Mac's sound; "Record from this computer" if you want the
   [microphone](#microphone).
 - **Smart sizing**: Remote Desktop Connection does not tell gRDP when you
   drag its window to a new size, so Windows shows scroll bars. To have the
   picture scale with the window instead, right-click the Remote Desktop
-  window's title bar and choose **Smart sizing**. To keep it on, save your connection as an `.rdp` file
-  and add the line `smart sizing:i:1` to it in Notepad.
+  window's title bar and choose **Smart sizing**. To keep it on, save your
+  connection as an `.rdp` file and add the line `smart sizing:i:1` to it
+  in Notepad.
 
 To end the session, close the Remote Desktop window. The Mac stays as it
 was, logged in or not.
@@ -282,7 +284,7 @@ All of Preferences, with each submenu's choices and the defaults ticked:
 ```
 Preferences ▸
     Video ▸                 H.264  /  ✓ Bitmap only (no GPU encode)
-    Display size ▸          ✓ Scale window  /  Fit Host  /  Fit Client  /  1080p
+    Display size ▸          ✓ Scale to fit  /  Resize to fit  /  1080p  (check boxes)
     Allowed networks ▸      ✓ Anyone  /  LAN only  /  Tailscale only
     Keep Mac awake ▸        Off  /  While connected  /  ✓ Always
     ─────────────
@@ -314,34 +316,43 @@ gets bitmaps, and so does every client if the Mac's encoder fails.
 
 ### Display size
 
-How the Mac's screen meets the Remote Desktop window:
+How the host's screen meets the Remote Desktop window. These work like
+Chrome Remote Desktop's two check boxes, plus a 1080p quick setting, and
+the same on a Mac, a Windows PC and Ubuntu (except Ubuntu's remote login,
+whose screen is always made at the window's size):
 
-- **Scale window** (default): the whole screen is shrunk (or grown) to fit
-  the Remote Desktop window, like Chrome Remote Desktop's "scale to fit",
-  with no scroll bars. The picture keeps the size the client asked for, and
-  the host's screen is scaled into it. Its shape is kept, so when the
-  shapes differ there are gray bars around it. A click on the gray does
-  nothing. When you resize the window, the picture follows it at once, if
-  your client tells gRDP the new size: the Windows App (Remote Desktop
-  client) on Windows and Mac, FreeRDP with `/dynamic-resolution` and
-  Remmina do. Windows' own Remote Desktop Connection (mstsc) did not tell
-  gRDP when its window was dragged in our tests; turn on its **Smart
-  sizing** (see
+- **Scale to fit** (on by default): the whole screen is shrunk or enlarged
+  to fill the Remote Desktop window, with no scroll bars. The host's shape
+  is kept, so when the shapes differ there are gray bars around it. A
+  click on the gray does nothing.
+- **Resize to fit**: while a client is connected, the host's real screen
+  switches to the resolution nearest the client's window, and is put back
+  when the client leaves. With **Scale to fit** on as well, that nearest
+  resolution is then stretched or shrunk to reach the window's edges. For
+  example, a window 2160 pixels wide gets the nearest resolution the host
+  has, slightly enlarged.
+- **1080p**: like Resize to fit, but always 1920x1080. Resize to fit and
+  1080p exclude each other; Scale to fit goes with either.
+
+With none checked, the picture is the host's own size, one host pixel to
+one client pixel. A change counts at once.
+
+The picture follows the window when you resize it only if your client
+tells gRDP the window's new size:
+
+- **Windows App on a Mac** (and Microsoft Remote Desktop): edit the PC,
+  then under **Display** turn on **Dynamic resolution** ("Update the
+  session resolution on resize" in older versions). With it off, the
+  window cannot grow past the host's size and does not shrink the picture.
+- **Windows App on Windows**, FreeRDP with `/dynamic-resolution` and
+  Remmina tell gRDP by themselves.
+- **Remote Desktop Connection** (mstsc) does not tell gRDP when you drag
+  its window; turn on its **Smart sizing** (see
   [Connect](#connect-from-a-windows-pc)) and it scales the picture itself.
-  Scale window works the same on a Windows PC or Ubuntu running gRDP.
-- **Fit Host**: the picture follows the Mac's own size, one Mac pixel to
-  one PC pixel.
-- **Fit Client**: while a client is connected, the Mac's real screen
-  switches to the client's size (or the nearest resolution the screen has),
-  and is put back when the client leaves.
-- **1080p**: like Fit Client, but always 1920x1080.
-
-Scale window and Fit Host never change the Mac's own resolution. A change
-counts at once.
 
 <img src="docs/images/menu-display-size.png" alt="Preferences, Display size" width="400">
 
-(This picture is from a build before Fit Client and 1080p were added.)
+(This picture is from a build before the 2026-12-08 Display size menu.)
 
 
 ### Allowed networks
@@ -593,9 +604,9 @@ needs someone signed in and the screen unlocked.
   block sleep. While the block is held, choosing Suspend in GNOME or
   pressing the power button asks for an administrator's password; closing
   a laptop's lid still suspends it.
-- Display size: `A_SIZING=` in the settings file takes `scale` (Scale
-  window, the default), `mac` (Fit Host), `client` (Fit Client) or
-  `1080p`, as described under [Display size](#display-size).
+- Display size: in the settings file, `A_SCALE=on` or `off` (Scale to
+  fit, on by default) and `A_SIZING=own` (the default), `client` (Resize
+  to fit) or `1080p`, as described under [Display size](#display-size).
 - Works today: remote login, the screen of a logged-in account, keyboard
   and mouse, text and picture copy and paste, and sound.
 - Keys: Ctrl stays Ctrl, the Windows key is Super, Alt is Alt, and
@@ -612,8 +623,7 @@ version: one RDP login for the whole PC, and the connection stays open
 through the Windows sign-in screen, the lock screen, Ctrl+Alt+Delete and
 the administrator (UAC) prompts.
 
-**Install.** Unzip `gRDP-<version>-win-x64.zip`, run the `gRDP-<version>-win-x64.msi`
-inside and allow the administrator
+**Install.** Unzip `gRDP-<version>-win-x64.zip`, run the `gRDP-<version>-win-x64.msi` inside it, and allow the administrator
 prompt. The installer is not signed yet (see
 [CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md)), so check it against
 `SHA256SUMS` first. Windows SmartScreen then says it is from an unknown
@@ -647,10 +657,9 @@ Windows: PC swap, the microphone and muting the PC's speakers. **Quit**
 closes the icon until you next sign in (gRDP's service keeps running, but
 your desktop is not shown while the icon is closed); open it again from
 **gRDP** in the Start menu. With **Start at login** off, the icon does not
-open by itself when you sign in. All four [Display size](#display-size)
-choices work on the PC: Fit Client and 1080p change the PC's screen
-resolution only while a client is connected, and put your own back when
-it leaves.
+open by itself when you sign in. [Display size](#display-size) works as
+on the Mac: Resize to fit and 1080p change the PC's screen resolution
+only while a client is connected, and put your own back when it leaves.
 
 - Works in this preview: the screen, keyboard and mouse at the sign-in
   and lock screens and in your account, text and picture copy and paste,

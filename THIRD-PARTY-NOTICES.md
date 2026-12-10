@@ -5,14 +5,14 @@ under permissive licenses (MIT, Apache-2.0, BSD, ISC, Unicode, Zlib and similar)
 offers a choice (for example `MIT OR Apache-2.0`), gRDP uses it under MIT. The full license text
 of each library is in its repository, linked in the table.
 
-This list is made from gRDP's Cargo.lock for the Mac, Ubuntu and Windows builds and has 320
+This list is made from gRDP's Cargo.lock for the Mac, Ubuntu and Windows builds and has 283
 entries; the last column says which builds hold each one.
 
 ## ironrdp-server, with changes by gRDP
 
 gRDP carries a copy of `ironrdp-server` 0.13.0 by Devolutions
-([IronRDP](https://github.com/Devolutions/IronRDP), MIT or Apache-2.0) with these changes, all in
-`src/server.rs`:
+([IronRDP](https://github.com/Devolutions/IronRDP), MIT or Apache-2.0) with changes, most in
+`src/server.rs` and one in its `Cargo.toml`. The main ones:
 
 1. A way to end a session with a reason: the server sends the client the reason, then
    disconnects. Without it, a PC pushed out by a newer sign-in would reconnect by itself.
@@ -20,6 +20,8 @@ gRDP carries a copy of `ironrdp-server` 0.13.0 by Devolutions
    a client has stopped reading.
 3. A counter of graphics batches written, and a wake-up after each one and when the client hides
    or shows its window, so H.264 frames never pile up on a slow link.
+4. The Kerberos network client and the HTTP library it uses are left out: gRDP signs in with
+   NTLM only, which never uses the network.
 
 ## ironrdp-acceptor, with a change by gRDP
 
@@ -56,7 +58,6 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | async-dnssd | 0.5.1 | MIT | https://github.com/stbuehler/rust-async-dnssd | Mac |
 | async-recursion | 1.2.0 | MIT OR Apache-2.0 | https://github.com/dcchut/async-recursion | Mac, Ubuntu, Windows |
 | async-trait | 0.1.92 | MIT OR Apache-2.0 | https://github.com/dtolnay/async-trait | Mac, Ubuntu, Windows |
-| atomic-waker | 1.1.2 | Apache-2.0 OR MIT | https://github.com/smol-rs/atomic-waker | Mac, Ubuntu, Windows |
 | autocfg | 1.5.1 | Apache-2.0 OR MIT | https://github.com/cuviper/autocfg | Mac, Ubuntu, Windows |
 | aws-lc-rs | 1.19.0 | ISC AND (Apache-2.0 OR ISC) | https://github.com/aws/aws-lc-rs | Mac, Ubuntu, Windows |
 | aws-lc-sys | 0.47.0 | ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0) | https://github.com/aws/aws-lc-rs | Mac, Ubuntu, Windows |
@@ -83,15 +84,10 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | cmov | 0.5.4 | Apache-2.0 OR MIT | https://github.com/RustCrypto/utils | Mac, Ubuntu, Windows |
 | const-oid | 0.10.3 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats | Mac, Ubuntu, Windows |
 | const-oid | 0.9.6 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats/tree/master/const-oid | Mac, Ubuntu, Windows |
-| core-foundation | 0.9.4 | MIT OR Apache-2.0 | https://github.com/servo/core-foundation-rs | Mac |
-| core-foundation-sys | 0.8.7 | MIT OR Apache-2.0 | https://github.com/servo/core-foundation-rs | Mac |
 | cpubits | 0.1.1 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils | Mac, Ubuntu, Windows |
 | cpufeatures | 0.2.17 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils | Mac, Ubuntu, Windows |
 | cpufeatures | 0.3.1 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils | Mac, Ubuntu, Windows |
 | crc32fast | 1.5.6 | MIT OR Apache-2.0 | https://github.com/srijs/rust-crc32fast | Mac, Ubuntu, Windows |
-| crossbeam-deque | 0.8.8 | MIT OR Apache-2.0 | https://github.com/crossbeam-rs/crossbeam | Mac, Ubuntu, Windows |
-| crossbeam-epoch | 0.9.21 | MIT OR Apache-2.0 | https://github.com/crossbeam-rs/crossbeam | Mac, Ubuntu, Windows |
-| crossbeam-utils | 0.8.23 | MIT OR Apache-2.0 | https://github.com/crossbeam-rs/crossbeam | Mac, Ubuntu, Windows |
 | crypto-bigint | 0.7.11 | Apache-2.0 OR MIT | https://github.com/RustCrypto/crypto-bigint | Mac, Ubuntu, Windows |
 | crypto-common | 0.1.7 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits | Mac, Ubuntu, Windows |
 | crypto-common | 0.2.2 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits | Mac, Ubuntu, Windows |
@@ -116,47 +112,36 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | ecdsa | 0.17.0-rc.22 | Apache-2.0 OR MIT | https://github.com/RustCrypto/signatures | Mac, Ubuntu, Windows |
 | ed25519 | 3.0.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/signatures | Mac, Ubuntu, Windows |
 | ed25519-dalek | 3.0.0-rc.1 | BSD-3-Clause | https://github.com/dalek-cryptography/curve25519-dalek/tree/main/ed25519-dalek | Mac, Ubuntu, Windows |
-| either | 1.19.0 | MIT OR Apache-2.0 | https://github.com/rayon-rs/either | Mac, Ubuntu, Windows |
 | elliptic-curve | 0.14.3 | Apache-2.0 OR MIT | https://github.com/RustCrypto/traits | Mac, Ubuntu, Windows |
-| equivalent | 1.0.3 | Apache-2.0 OR MIT | https://github.com/indexmap-rs/equivalent | Mac, Ubuntu, Windows |
 | ff | 0.14.0 | MIT/Apache-2.0 | https://github.com/zkcrypto/ff | Mac, Ubuntu, Windows |
 | find-msvc-tools | 0.1.16 | MIT OR Apache-2.0 | https://github.com/rust-lang/cc-rs | Mac, Ubuntu, Windows |
 | flagset | 0.4.7 | Apache-2.0 | https://github.com/enarx/flagset | Mac, Ubuntu, Windows |
 | flate2 | 1.1.11 | MIT OR Apache-2.0 | https://github.com/rust-lang/flate2-rs | Mac, Ubuntu, Windows |
-| fnv | 1.0.7 | Apache-2.0 / MIT | https://github.com/servo/rust-fnv | Mac, Ubuntu, Windows |
 | form_urlencoded | 1.2.3 | MIT OR Apache-2.0 | https://github.com/servo/rust-url | Mac, Ubuntu, Windows |
 | fs_extra | 1.3.0 | MIT | https://github.com/webdesus/fs_extra | Mac, Ubuntu, Windows |
 | funty | 2.0.0 | MIT | https://github.com/myrrlyn/funty | Mac, Ubuntu, Windows |
 | futures | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac |
-| futures-channel | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac, Ubuntu, Windows |
-| futures-core | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac, Ubuntu, Windows |
+| futures-channel | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac |
+| futures-core | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac |
 | futures-executor | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac |
-| futures-io | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac, Ubuntu, Windows |
-| futures-macro | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac, Ubuntu, Windows |
-| futures-sink | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac, Ubuntu, Windows |
-| futures-task | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac, Ubuntu, Windows |
-| futures-util | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac, Ubuntu, Windows |
+| futures-io | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac |
+| futures-macro | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac |
+| futures-sink | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac |
+| futures-task | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac |
+| futures-util | 0.3.34 | MIT OR Apache-2.0 | https://github.com/rust-lang/futures-rs | Mac |
 | generic-array | 0.14.7 | MIT | https://github.com/fizyk20/generic-array.git | Mac, Ubuntu, Windows |
 | getrandom | 0.2.17 | MIT OR Apache-2.0 | https://github.com/rust-random/getrandom | Mac, Ubuntu, Windows |
 | getrandom | 0.3.4 | MIT OR Apache-2.0 | https://github.com/rust-random/getrandom | Mac, Ubuntu, Windows |
 | getrandom | 0.4.3 | MIT OR Apache-2.0 | https://github.com/rust-random/getrandom | Mac, Ubuntu, Windows |
 | ghash | 0.6.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/universal-hashes | Mac, Ubuntu, Windows |
 | group | 0.14.0 | MIT/Apache-2.0 | https://github.com/zkcrypto/group | Mac, Ubuntu, Windows |
-| h2 | 0.4.21 | MIT | https://github.com/hyperium/h2 | Mac, Ubuntu, Windows |
 | hash32 | 0.2.1 | MIT OR Apache-2.0 | https://github.com/japaric/hash32 | Mac, Ubuntu, Windows |
-| hashbrown | 0.17.2 | MIT OR Apache-2.0 | https://github.com/rust-lang/hashbrown | Mac, Ubuntu, Windows |
 | heapless | 0.7.17 | MIT OR Apache-2.0 | https://github.com/japaric/heapless | Mac, Ubuntu, Windows |
 | hex | 0.4.3 | MIT OR Apache-2.0 | https://github.com/KokaKiwi/rust-hex | Mac, Ubuntu, Windows |
 | hkdf | 0.13.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/KDFs/ | Mac, Ubuntu, Windows |
 | hmac | 0.13.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/MACs | Mac, Ubuntu, Windows |
 | http | 1.5.0 | MIT OR Apache-2.0 | https://github.com/hyperium/http | Mac, Ubuntu, Windows |
-| http-body | 1.1.0 | MIT | https://github.com/hyperium/http-body | Mac, Ubuntu, Windows |
-| http-body-util | 0.1.5 | MIT | https://github.com/hyperium/http-body | Mac, Ubuntu, Windows |
-| httparse | 1.10.1 | MIT OR Apache-2.0 | https://github.com/seanmonstar/httparse | Mac, Ubuntu, Windows |
 | hybrid-array | 0.4.15 | MIT OR Apache-2.0 | https://github.com/RustCrypto/hybrid-array | Mac, Ubuntu, Windows |
-| hyper | 1.13.0 | MIT | https://github.com/hyperium/hyper | Mac, Ubuntu, Windows |
-| hyper-rustls | 0.27.10 | Apache-2.0 OR ISC OR MIT | https://github.com/rustls/hyper-rustls | Mac, Ubuntu, Windows |
-| hyper-util | 0.1.21 | MIT | https://github.com/hyperium/hyper-util | Mac, Ubuntu, Windows |
 | icu_collections | 2.4.0 | Unicode-3.0 | https://github.com/unicode-org/icu4x | Mac, Ubuntu, Windows |
 | icu_locale_core | 2.4.0 | Unicode-3.0 | https://github.com/unicode-org/icu4x | Mac, Ubuntu, Windows |
 | icu_normalizer | 2.4.0 | Unicode-3.0 | https://github.com/unicode-org/icu4x | Mac, Ubuntu, Windows |
@@ -166,9 +151,7 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | icu_provider | 2.4.0 | Unicode-3.0 | https://github.com/unicode-org/icu4x | Mac, Ubuntu, Windows |
 | idna | 1.1.0 | MIT OR Apache-2.0 | https://github.com/servo/rust-url/ | Mac, Ubuntu, Windows |
 | idna_adapter | 1.2.2 | Apache-2.0 OR MIT | https://github.com/hsivonen/idna_adapter | Mac, Ubuntu, Windows |
-| indexmap | 2.14.2 | Apache-2.0 OR MIT | https://github.com/indexmap-rs/indexmap | Mac, Ubuntu, Windows |
 | inout | 0.2.6 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils | Mac, Ubuntu, Windows |
-| ipnet | 2.12.3 | MIT OR Apache-2.0 | https://github.com/krisprice/ipnet | Mac, Ubuntu, Windows |
 | ironrdp-acceptor (copy with a change by gRDP, see above) | 0.10.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
 | ironrdp-ainput | 0.8.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
 | ironrdp-async | 0.10.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
@@ -190,7 +173,7 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | itoa | 1.0.19 | MIT OR Apache-2.0 | https://github.com/dtolnay/itoa | Mac, Ubuntu, Windows |
 | jobserver | 0.1.35 | MIT OR Apache-2.0 | https://github.com/rust-lang/jobserver-rs | Mac, Ubuntu, Windows |
 | keccak | 0.2.2 | Apache-2.0 OR MIT | https://github.com/RustCrypto/sponges | Mac, Ubuntu, Windows |
-| libc | 0.2.191 | MIT OR Apache-2.0 | https://github.com/rust-lang/libc | Mac, Ubuntu, Windows |
+| libc | 0.2.191 | MIT OR Apache-2.0 | https://github.com/rust-lang/libc | Mac, Ubuntu |
 | libloading | 0.8.9 | ISC | https://github.com/nagisa/rust_libloading/ | Mac, Ubuntu, Windows |
 | libz-sys | 1.1.33 | MIT OR Apache-2.0 | https://github.com/rust-lang/libz-sys | Mac, Ubuntu, Windows |
 | litemap | 0.8.3 | Unicode-3.0 | https://github.com/unicode-org/icu4x | Mac, Ubuntu, Windows |
@@ -237,7 +220,6 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | primefield | 0.14.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/elliptic-curves | Mac, Ubuntu, Windows |
 | primeorder | 0.14.0-rc.14 | Apache-2.0 OR MIT | https://github.com/RustCrypto/elliptic-curves | Mac, Ubuntu, Windows |
 | proc-macro2 | 1.0.107 | MIT OR Apache-2.0 | https://github.com/dtolnay/proc-macro2 | Mac, Ubuntu, Windows |
-| qoicoubeh | 0.5.0 | MIT/Apache-2.0 | https://github.com/elmarco/qoi-rust | Mac, Ubuntu, Windows |
 | quote | 1.0.47 | MIT OR Apache-2.0 | https://github.com/dtolnay/quote | Mac, Ubuntu, Windows |
 | radium | 0.7.0 | MIT | https://github.com/bitvecto-rs/radium | Mac, Ubuntu, Windows |
 | rand | 0.10.4 | MIT OR Apache-2.0 | https://github.com/rust-random/rand | Mac, Ubuntu, Windows |
@@ -245,10 +227,7 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | rand_chacha | 0.9.0 | MIT OR Apache-2.0 | https://github.com/rust-random/rand | Mac, Ubuntu, Windows |
 | rand_core | 0.10.1 | MIT OR Apache-2.0 | https://github.com/rust-random/rand_core | Mac, Ubuntu, Windows |
 | rand_core | 0.9.5 | MIT OR Apache-2.0 | https://github.com/rust-random/rand | Mac, Ubuntu, Windows |
-| rayon | 1.12.0 | MIT OR Apache-2.0 | https://github.com/rayon-rs/rayon | Mac, Ubuntu, Windows |
-| rayon-core | 1.13.0 | MIT OR Apache-2.0 | https://github.com/rayon-rs/rayon | Mac, Ubuntu, Windows |
 | rc2 | 0.9.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/block-ciphers | Mac, Ubuntu, Windows |
-| reqwest | 0.12.28 | MIT OR Apache-2.0 | https://github.com/seanmonstar/reqwest | Mac, Ubuntu, Windows |
 | rfc6979 | 0.6.0-pre.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/signatures | Mac, Ubuntu, Windows |
 | ring | 0.17.14 | Apache-2.0 AND ISC | https://github.com/briansmith/ring | Mac, Ubuntu, Windows |
 | rsa | 0.10.0-rc.18 | MIT OR Apache-2.0 | https://github.com/RustCrypto/RSA | Mac, Ubuntu, Windows |
@@ -261,7 +240,6 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | rustls-pemfile | 2.2.0 | Apache-2.0 OR ISC OR MIT | https://github.com/rustls/pemfile | Mac, Ubuntu, Windows |
 | rustls-pki-types | 1.16.0 | MIT OR Apache-2.0 | https://github.com/rustls/pki-types | Mac, Ubuntu, Windows |
 | rustls-webpki | 0.103.17 | ISC | https://github.com/rustls/webpki | Mac, Ubuntu, Windows |
-| ryu | 1.0.23 | Apache-2.0 OR BSL-1.0 | https://github.com/dtolnay/ryu | Mac, Ubuntu, Windows |
 | scopeguard | 1.2.0 | MIT OR Apache-2.0 | https://github.com/bluss/scopeguard | Ubuntu, Windows |
 | sec1 | 0.8.1 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats | Mac, Ubuntu, Windows |
 | secrecy | 0.10.3 | Apache-2.0 OR MIT | https://github.com/iqlusioninc/crates/tree/main/secrecy | Mac, Ubuntu, Windows |
@@ -271,7 +249,6 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | serde_core | 1.0.229 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde | Mac, Ubuntu, Windows |
 | serde_derive | 1.0.229 | MIT OR Apache-2.0 | https://github.com/serde-rs/serde | Mac, Ubuntu, Windows |
 | serde_json | 1.0.154 | MIT OR Apache-2.0 | https://github.com/serde-rs/json | Mac, Ubuntu, Windows |
-| serde_urlencoded | 0.7.1 | MIT/Apache-2.0 | https://github.com/nox/serde_urlencoded | Mac, Ubuntu, Windows |
 | serdect | 0.4.3 | Apache-2.0 OR MIT | https://github.com/RustCrypto/formats | Mac, Ubuntu, Windows |
 | sha1 | 0.10.7 | MIT OR Apache-2.0 | https://github.com/RustCrypto/hashes | Mac, Ubuntu, Windows |
 | sha1 | 0.11.0 | MIT OR Apache-2.0 | https://github.com/RustCrypto/hashes | Mac, Ubuntu, Windows |
@@ -280,7 +257,7 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | shlex | 2.0.1 | MIT OR Apache-2.0 | https://github.com/comex/rust-shlex | Mac, Ubuntu, Windows |
 | signature | 3.0.0 | Apache-2.0 OR MIT | https://github.com/RustCrypto/traits | Mac, Ubuntu, Windows |
 | simd-adler32 | 0.3.10 | MIT | https://github.com/mcountryman/simd-adler32 | Mac, Ubuntu, Windows |
-| slab | 0.4.12 | MIT | https://github.com/tokio-rs/slab | Mac, Ubuntu, Windows |
+| slab | 0.4.12 | MIT | https://github.com/tokio-rs/slab | Mac |
 | smallvec | 1.16.6 | MIT OR Apache-2.0 | https://github.com/smallvec/smallvec | Mac, Ubuntu, Windows |
 | socket2 | 0.6.5 | MIT OR Apache-2.0 | https://github.com/rust-lang/socket2 | Mac, Ubuntu, Windows |
 | spin | 0.9.9 | MIT | https://github.com/mvdnes/spin-rs.git | Ubuntu, Windows |
@@ -293,11 +270,8 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | syn | 1.0.109 | MIT OR Apache-2.0 | https://github.com/dtolnay/syn | Mac, Ubuntu, Windows |
 | syn | 2.0.119 | MIT OR Apache-2.0 | https://github.com/dtolnay/syn | Mac, Ubuntu, Windows |
 | syn | 3.0.10 | MIT OR Apache-2.0 | https://github.com/dtolnay/syn | Mac, Ubuntu, Windows |
-| sync_wrapper | 1.0.2 | Apache-2.0 | https://github.com/Actyx/sync_wrapper | Mac, Ubuntu, Windows |
 | synstructure | 0.13.2 | MIT | https://github.com/mystor/synstructure | Mac, Ubuntu, Windows |
 | synstructure | 0.14.0 | MIT | https://github.com/mystor/synstructure | Mac, Ubuntu, Windows |
-| system-configuration | 0.7.0 | MIT OR Apache-2.0 | https://github.com/mullvad/system-configuration-rs | Mac |
-| system-configuration-sys | 0.6.0 | MIT OR Apache-2.0 | https://github.com/mullvad/system-configuration-rs | Mac |
 | tap | 1.0.1 | MIT | https://github.com/myrrlyn/tap | Mac, Ubuntu, Windows |
 | thiserror | 2.0.21 | MIT OR Apache-2.0 | https://github.com/dtolnay/thiserror | Mac, Ubuntu, Windows |
 | thiserror-impl | 2.0.21 | MIT OR Apache-2.0 | https://github.com/dtolnay/thiserror | Mac, Ubuntu, Windows |
@@ -310,15 +284,9 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | tokio | 1.54.1 | MIT | https://github.com/tokio-rs/tokio | Mac, Ubuntu, Windows |
 | tokio-macros | 2.7.2 | MIT | https://github.com/tokio-rs/tokio | Mac, Ubuntu, Windows |
 | tokio-rustls | 0.26.6 | MIT OR Apache-2.0 | https://github.com/rustls/tokio-rustls | Mac, Ubuntu, Windows |
-| tokio-util | 0.7.20 | MIT | https://github.com/tokio-rs/tokio | Mac, Ubuntu, Windows |
-| tower | 0.5.3 | MIT | https://github.com/tower-rs/tower | Mac, Ubuntu, Windows |
-| tower-http | 0.6.11 | MIT | https://github.com/tower-rs/tower-http | Mac, Ubuntu, Windows |
-| tower-layer | 0.3.3 | MIT | https://github.com/tower-rs/tower | Mac, Ubuntu, Windows |
-| tower-service | 0.3.3 | MIT | https://github.com/tower-rs/tower | Mac, Ubuntu, Windows |
 | tracing | 0.1.44 | MIT | https://github.com/tokio-rs/tracing | Mac, Ubuntu, Windows |
 | tracing-attributes | 0.1.31 | MIT | https://github.com/tokio-rs/tracing | Mac, Ubuntu, Windows |
 | tracing-core | 0.1.36 | MIT | https://github.com/tokio-rs/tracing | Mac, Ubuntu, Windows |
-| try-lock | 0.2.5 | MIT | https://github.com/seanmonstar/try-lock | Mac, Ubuntu, Windows |
 | typenum | 1.20.1 | MIT OR Apache-2.0 | https://github.com/paholg/typenum | Mac, Ubuntu, Windows |
 | unicode-ident | 1.0.27 | (MIT OR Apache-2.0) AND Unicode-3.0 | https://github.com/dtolnay/unicode-ident | Mac, Ubuntu, Windows |
 | universal-hash | 0.6.1 | MIT OR Apache-2.0 | https://github.com/RustCrypto/traits | Mac, Ubuntu, Windows |
@@ -329,7 +297,6 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | uuid | 1.29.3 | Apache-2.0 OR MIT | https://github.com/uuid-rs/uuid | Mac, Ubuntu, Windows |
 | vcpkg | 0.2.15 | MIT/Apache-2.0 | https://github.com/mcgoo/vcpkg-rs | Mac, Ubuntu, Windows |
 | version_check | 0.9.5 | MIT/Apache-2.0 | https://github.com/SergioBenitez/version_check | Mac, Ubuntu, Windows |
-| want | 0.3.2 | MIT | https://github.com/seanmonstar/want | Mac, Ubuntu, Windows |
 | widestring | 1.2.1 | MIT OR Apache-2.0 | https://github.com/VoidStarKat/widestring-rs | Mac, Ubuntu, Windows |
 | windows | 0.62.2 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs | Windows |
 | windows-collections | 0.3.2 | MIT OR Apache-2.0 | https://github.com/microsoft/windows-rs | Windows |
@@ -361,5 +328,3 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | zerovec | 0.11.9 | Unicode-3.0 | https://github.com/unicode-org/icu4x | Mac, Ubuntu, Windows |
 | zerovec-derive | 0.11.7 | Unicode-3.0 | https://github.com/unicode-org/icu4x | Mac, Ubuntu, Windows |
 | zmij | 1.0.23 | MIT | https://github.com/dtolnay/zmij | Mac, Ubuntu, Windows |
-| zstd-safe | 7.4.2 | BSD-3-Clause | https://github.com/gyscos/zstd-rs | Mac, Ubuntu, Windows |
-| zstd-sys | 2.2.0+zstd.1.6.0 | BSD-3-Clause AND BSD-2-Clause | https://github.com/gyscos/zstd-rs | Mac, Ubuntu, Windows |
