@@ -5,7 +5,7 @@ under permissive licenses (MIT, Apache-2.0, BSD, ISC, Unicode, Zlib and similar)
 offers a choice (for example `MIT OR Apache-2.0`), gRDP uses it under MIT. The full license text
 of each library is in its repository, linked in the table.
 
-This list is made from gRDP's Cargo.lock for the Mac, Ubuntu and Windows builds and has 283
+This list is made from gRDP's Cargo.lock for the Mac, Ubuntu and Windows builds and has 281
 entries; the last column says which builds hold each one.
 
 ## ironrdp-server, with changes by gRDP
@@ -153,14 +153,12 @@ macrdp by clintcan, Karabiner-DriverKit-VirtualHIDDevice by pqrs.org, and GNOME 
 | idna_adapter | 1.2.2 | Apache-2.0 OR MIT | https://github.com/hsivonen/idna_adapter | Mac, Ubuntu, Windows |
 | inout | 0.2.6 | MIT OR Apache-2.0 | https://github.com/RustCrypto/utils | Mac, Ubuntu, Windows |
 | ironrdp-acceptor (copy with a change by gRDP, see above) | 0.10.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
-| ironrdp-ainput | 0.8.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
 | ironrdp-async | 0.10.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
 | ironrdp-cliprdr | 0.7.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
 | ironrdp-connector | 0.10.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
 | ironrdp-core | 0.2.1 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
 | ironrdp-displaycontrol | 0.8.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
 | ironrdp-dvc | 0.8.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
-| ironrdp-echo | 0.4.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
 | ironrdp-error | 0.2.1 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
 | ironrdp-graphics | 0.9.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |
 | ironrdp-pdu | 0.9.0 | MIT OR Apache-2.0 | https://github.com/Devolutions/IronRDP | Mac, Ubuntu, Windows |

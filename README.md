@@ -15,7 +15,7 @@ switch accounts. It lives in the menu bar, and it is one app for the whole
 Mac. gRDP also runs on Ubuntu ([Ubuntu](#ubuntu-preview)) and Windows
 ([Windows](#windows-preview)), as previews; see [Downloads](#downloads).
 
-This guide is for gRDP **0.3.4**. gRDP is in early development: expect rough
+This guide is for gRDP **0.3.5**. gRDP is in early development: expect rough
 edges, and read [Limits and known risks](#limits-and-known-risks) before you
 use it on a Mac that matters.
 
@@ -66,10 +66,10 @@ Connection (`mstsc`) comes with Windows, and other RDP clients work too.
 
 ## Install on the Mac
 
-1. Download `gRDP-0.3.4.dmg` from the
+1. Download `gRDP-0.3.5.dmg` from the
    [Releases](https://github.com/ai4coo/gRDP/releases) page of this
-   repository and open it. It holds the installer, `gRDP-0.3.4.pkg`.
-2. Double-click `gRDP-0.3.4.pkg`. The Mac's Installer opens with a page listing the
+   repository and open it. It holds the installer, `gRDP-0.3.5.pkg`.
+2. Double-click `gRDP-0.3.5.pkg`. The Mac's Installer opens with a page listing the
    setup steps (the RDP login, then the two permissions below); read it
    and click **Continue**, then **Install**, and give your Mac password
    when it asks. The last page lists the steps that are left. The package is
@@ -525,6 +525,8 @@ accounts logged in, you see whichever account is on the Mac's screen.
 Logs are in `/Library/Logs/grdp/` (`net.log` for the service, `lw.log`
 for the login window, `install.log` for the installer package) and `~/Library/Logs/grdp/user.log` (your account).
 **Open log** in Preferences opens `user.log` and `net.log` in Console. gRDP never logs which keys you press.
+A log that reaches 4 MB is moved to the same name with `.old` added (replacing
+the earlier `.old`) and starts again empty, so each log takes at most about 8 MB.
 
 ## Update or uninstall
 
@@ -670,6 +672,8 @@ only while a client is connected, and put your own back when it leaves.
 - Logs: `C:\ProgramData\gRDP\logs` and `logs-system`, and each
   account's `%LOCALAPPDATA%\gRDP\user.log`. **Open log** in the menu
   opens your account's log.
+  Each log starts again empty at 4 MB, keeping the one before as
+  `<name>.log.old`.
 
 **Remove** gRDP in Settings > Apps > Installed apps > gRDP > Uninstall.
 That removes the services, the firewall rule, the RDP login, the
@@ -727,7 +731,9 @@ three systems:
   too, gRDP cannot start: the Mac is not reachable through gRDP until the
   port is changed at the Mac (run the installer again with a free port).
 - Every connection refused by Allowed networks gets its own log line. A
-  caller that keeps trying makes `/Library/Logs/grdp/net.log` grow.
+  caller that keeps trying makes `/Library/Logs/grdp/net.log` fill up
+  faster, and older lines are lost sooner (the log is capped at 4 MB plus
+  one 4 MB `.old` copy).
 - Copied files: after you copy files on the Mac and then copy something on
   the PC, a program on the PC that asks again can still get the names and
   sizes (never the contents) of the Mac files it was last offered, also
