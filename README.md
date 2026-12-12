@@ -15,7 +15,7 @@ switch accounts. It lives in the menu bar, and it is one app for the whole
 Mac. gRDP also runs on Ubuntu ([Ubuntu](#ubuntu-preview)) and Windows
 ([Windows](#windows-preview)), as previews; see [Downloads](#downloads).
 
-This guide is for gRDP **0.3.5**. gRDP is in early development: expect rough
+This guide is for gRDP **0.3.6**. gRDP is in early development: expect rough
 edges, and read [Limits and known risks](#limits-and-known-risks) before you
 use it on a Mac that matters.
 
@@ -58,7 +58,7 @@ page has one file per system, and `SHA256SUMS` to check them (see
 | System | File | What it is |
 |---|---|---|
 | **Mac** (Apple silicon, macOS 27) | `gRDP-<version>.dmg` | A disk image holding the installer `gRDP-<version>.pkg`. Both are signed with our Apple Developer ID and notarized by Apple, so macOS opens them without a warning. See [Install on the Mac](#install-on-the-mac). |
-| **Windows** (Windows 11, 64-bit) | `gRDP-<version>-win-x64.zip` | A zip holding the installer `gRDP-<version>-win-x64.msi`; a **beta**, in releases marked Pre-release. The installer is **not signed** yet, so Windows warns about it, and Smart App Control may block it. No copied files or microphone yet. See [Windows (preview)](#windows-preview). |
+| **Windows** (Windows 11, 64-bit) | `gRDP-<version>-win-x64.zip` | A zip holding the installer `gRDP-<version>.msi`; a **beta**, in releases marked Pre-release. The installer is **not signed** yet, so Windows warns about it, and Smart App Control may block it. No copied files or microphone yet. See [Windows (preview)](#windows-preview). |
 | **Ubuntu** (26.04 LTS, 64-bit) | `grdp_<version>_amd64.deb` | A preview package, not signed (check it with `SHA256SUMS`). Install it with `apt`, then run `sudo grdp-setup`. No menu, copied files or microphone yet. See [Ubuntu (preview)](#ubuntu-preview). |
 
 The PC you connect **from** needs nothing from us: Remote Desktop
@@ -66,10 +66,10 @@ Connection (`mstsc`) comes with Windows, and other RDP clients work too.
 
 ## Install on the Mac
 
-1. Download `gRDP-0.3.5.dmg` from the
+1. Download `gRDP-0.3.6.dmg` from the
    [Releases](https://github.com/ai4coo/gRDP/releases) page of this
-   repository and open it. It holds the installer, `gRDP-0.3.5.pkg`.
-2. Double-click `gRDP-0.3.5.pkg`. The Mac's Installer opens with a page listing the
+   repository and open it. It holds the installer, `gRDP-0.3.6.pkg`.
+2. Double-click `gRDP-0.3.6.pkg`. The Mac's Installer opens with a page listing the
    setup steps (the RDP login, then the two permissions below); read it
    and click **Continue**, then **Install**, and give your Mac password
    when it asks. The last page lists the steps that are left. The package is
@@ -155,8 +155,10 @@ are part of the signed app.
 2. On the PC, open **Remote Desktop Connection** (`mstsc`) and type that
    address in **Computer**. Add the port if it is not 3389, for example
    `192.168.1.20:3395`.
-3. Click **Connect** and sign in with the **RDP user name and password**
-   you chose at install, not your Mac password. Windows warns that it
+3. Click **Connect**. When Windows asks for your credentials, it offers
+   your own Windows account first: click **More choices**, then **Use a
+   different account**, and type the **RDP user name and password** you
+   chose at install, not your Mac password. Windows warns that it
    cannot verify the Mac's certificate: gRDP makes its own certificate at
    install, so this warning is expected. Tick "Don't ask me again" if you
    trust this Mac.
@@ -284,7 +286,7 @@ All of Preferences, with each submenu's choices and the defaults ticked:
 ```
 Preferences ▸
     Video ▸                 H.264  /  ✓ Bitmap only (no GPU encode)
-    Display size ▸          ✓ Scale to fit  /  Resize to fit  /  1080p  (check boxes)
+    Display size ▸          ✓ Scale to fit  /  Resize to fit  /  1080p  /  1440p  (check boxes)
     Allowed networks ▸      ✓ Anyone  /  LAN only  /  Tailscale only
     Keep Mac awake ▸        Off  /  While connected  /  ✓ Always
     ─────────────
@@ -317,7 +319,8 @@ gets bitmaps, and so does every client if the Mac's encoder fails.
 ### Display size
 
 How the host's screen meets the Remote Desktop window. These work like
-Chrome Remote Desktop's two check boxes, plus a 1080p quick setting, and
+Chrome Remote Desktop's two check boxes, plus 1080p and 1440p quick
+settings, and
 the same on a Mac, a Windows PC and Ubuntu (except Ubuntu's remote login,
 whose screen is always made at the window's size):
 
@@ -331,8 +334,12 @@ whose screen is always made at the window's size):
   resolution is then stretched or shrunk to reach the window's edges. For
   example, a window 2160 pixels wide gets the nearest resolution the host
   has, slightly enlarged.
-- **1080p**: like Resize to fit, but always 1920x1080. Resize to fit and
-  1080p exclude each other; Scale to fit goes with either.
+- **1080p**: like Resize to fit, but always 1920x1080.
+- **1440p**: like Resize to fit, but always 2560x1440. A host that has no
+  2560x1440 mode gets its nearest one.
+
+Resize to fit, 1080p and 1440p exclude each other; Scale to fit goes with
+any of them.
 
 With none checked, the picture is the host's own size, one host pixel to
 one client pixel. A change counts at once.
@@ -608,7 +615,7 @@ needs someone signed in and the screen unlocked.
   a laptop's lid still suspends it.
 - Display size: in the settings file, `A_SCALE=on` or `off` (Scale to
   fit, on by default) and `A_SIZING=own` (the default), `client` (Resize
-  to fit) or `1080p`, as described under [Display size](#display-size).
+  to fit), `1080p` or `1440p`, as described under [Display size](#display-size).
 - Works today: remote login, the screen of a logged-in account, keyboard
   and mouse, text and picture copy and paste, and sound.
 - Keys: Ctrl stays Ctrl, the Windows key is Super, Alt is Alt, and
@@ -625,7 +632,7 @@ version: one RDP login for the whole PC, and the connection stays open
 through the Windows sign-in screen, the lock screen, Ctrl+Alt+Delete and
 the administrator (UAC) prompts.
 
-**Install.** Unzip `gRDP-<version>-win-x64.zip`, run the `gRDP-<version>-win-x64.msi` inside it, and allow the administrator
+**Install.** Unzip `gRDP-<version>-win-x64.zip`, run the `gRDP-<version>.msi` inside it, and allow the administrator
 prompt. The installer is not signed yet (see
 [CODE-SIGNING-POLICY.md](CODE-SIGNING-POLICY.md)), so check it against
 `SHA256SUMS` first. Windows SmartScreen then says it is from an unknown
@@ -641,11 +648,19 @@ Setup asks nothing: it installs gRDP in `C:\Program Files\gRDP`, adds
 two background services (**gRDP** and **gRDP Launcher**) and a firewall
 rule for gRDP only, and starts them.
 
-**Choose the RDP login.** A **G** appears in the notification
-area (next to the clock; it may be under the **^** arrow). Until you set
-the login it is gray and its first line says **Needs an RDP login**, and
-nobody can sign in. Click it, choose **Set RDP login…**, and type the user
-name and password that you will type into Remote Desktop Connection. No
+**Choose the RDP login.** When setup finishes, the **gRDP RDP login**
+window opens by itself: type the user name and password that you will
+type into Remote Desktop Connection, and click OK. A **G** appears in the
+notification area (next to the clock; it may be under the **^** arrow).
+Until a login is set it is gray and its first line says **Needs an RDP
+login**, and nobody can sign in. If you closed the window, click the
+**G**, choose **Set RDP login…**, and set it there.
+
+**Connect.** In Remote Desktop Connection on another PC, type this PC's
+address and click **Connect**. When Windows asks for your credentials, it
+offers that PC's own account first: click **More choices**, then **Use a
+different account**, and type the same user name and password you set in
+the **gRDP RDP login** window. No
 administrator password is asked: only the account signed in at the PC's
 own screen can change gRDP's settings.
 
@@ -660,7 +675,7 @@ closes the icon until you next sign in (gRDP's service keeps running, but
 your desktop is not shown while the icon is closed); open it again from
 **gRDP** in the Start menu. With **Start at login** off, the icon does not
 open by itself when you sign in. [Display size](#display-size) works as
-on the Mac: Resize to fit and 1080p change the PC's screen resolution
+on the Mac: Resize to fit, 1080p and 1440p change the PC's screen resolution
 only while a client is connected, and put your own back when it leaves.
 
 - Works in this preview: the screen, keyboard and mouse at the sign-in
