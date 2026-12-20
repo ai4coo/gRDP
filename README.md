@@ -4,16 +4,18 @@
 
 # gRDP
 
-gRDP lets you use your Mac from a Windows PC with **Remote Desktop
-Connection**, the RDP program that comes with Windows. You see the Mac's
-own screen, use it with the PC's keyboard and mouse, hear its sound, and
-copy and paste text, pictures and files both ways.
+gRDP is a Remote Desktop (RDP) server for the **Mac**, with previews for
+**Windows** ([Windows](#windows-preview)) and **Ubuntu**
+([Ubuntu](#ubuntu-preview)). Run it on the computer you want to reach, then
+connect from any RDP client on any platform, including the free Microsoft
+Remote Desktop apps that come with Windows and are available for the Mac.
+You see that computer's own screen, use it with your keyboard and mouse,
+hear its sound, and copy and paste text, pictures and files both ways.
 
-Unlike most remote desktop tools for the Mac, gRDP keeps the connection
-open while you log out, sit at the Mac's login window, log in again or
-switch accounts. It lives in the menu bar, and it is one app for the whole
-Mac. gRDP also runs on Ubuntu ([Ubuntu](#ubuntu-preview)) and Windows
-([Windows](#windows-preview)), as previews; see [Downloads](#downloads).
+Unlike most remote desktop tools, gRDP keeps the connection open while you
+log out, sit at the login window, log in again or switch accounts. On the
+Mac it lives in the menu bar, and it is one app for the whole Mac. See
+[Downloads](#downloads) for every platform.
 
 This guide is for gRDP **0.3.6**. gRDP is in early development: expect rough
 edges, and read [Limits and known risks](#limits-and-known-risks) before you
